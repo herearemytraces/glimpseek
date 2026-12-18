@@ -1,8 +1,6 @@
 name: Publish glimpseek website
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 permissions:
   contents: read
 concurrency:
@@ -45,7 +43,7 @@ jobs:
         id: upload
         with:
           name: ${{ env.PAGES_ARTIFACT }}
-          path: dist/site
+          path: public
       - name: Wait for this attempt's upload to appear in the artifact list
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

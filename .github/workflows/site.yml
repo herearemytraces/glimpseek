@@ -1,6 +1,8 @@
 name: Publish glimpseek website
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 permissions:
   contents: read
 concurrency:
@@ -8,7 +10,43 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IMAGE: ghcr.io/herearemytraces/wood-light
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Publish verified Windows downloads
+        run: |
+          set -euo pipefail
+          version=$(cat VERSION)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists. The site job will verify its checksums."
+            exit 0
+          fi
+          digest=$(cat WINDOWS_DIGEST)
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          docker pull "$IMAGE@$digest"
+          cid=$(docker create "$IMAGE@$digest" /unused)
+          mkdir downloads
+          for name in glimpseek-Setup.exe glimpseek-Portable-x64.zip SHA256SUMS.txt; do
+            docker cp "$cid:/downloads/$name" "downloads/$name"
+            test -f "downloads/$name" && test ! -L "downloads/$name"
+          done
+          docker rm "$cid"
+          cmp SHA256SUMS.txt downloads/SHA256SUMS.txt
+          (cd downloads && sha256sum --strict -c SHA256SUMS.txt)
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "v$version" downloads/glimpseek-Setup.exe downloads/glimpseek-Portable-x64.zip downloads/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "glimpseek $version" --notes-file RELEASE.md
   site:
+    needs: release
     runs-on: ubuntu-latest
     env:
       PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}

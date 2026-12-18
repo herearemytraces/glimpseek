@@ -1,0 +1,42 @@
+glimpseek Personal Use License
+Version 1.0, applicable from glimpseek 0.12.0
+
+Copyright (c) 2026 the rights holder of glimpseek. All rights reserved.
+
+1. Scope and acceptance
+
+This agreement is between you, an individual, and the rights holder of glimpseek (the Licensor). It covers the original glimpseek software supplied with this license, including its source, binaries, interface, documentation and original design assets. It applies to the Windows installer, portable edition and Docker image.
+
+Read these terms before installing or using the software. By accepting the license in the installer, installing, or running the software, you agree to these terms. If you disagree, do not install or run the software. Remove any copies you have, keeping your own files safe.
+
+2. Limited permission
+
+The Licensor grants you a free, worldwide, non-exclusive, non-transferable, non-sublicensable license to install and run unmodified copies on devices you control solely for your own private, non-commercial use. You may make private backup copies, install official updates, and configure the software for this purpose. This permission lasts for the term of the applicable exclusive rights unless terminated under section 6.
+
+3. Restrictions
+
+Without the Licensor's prior written permission, you may not do any of the following.
+
+- Use the software in a business, organization, workplace, professional practice or revenue-generating activity, or to provide services for others.
+- Sell, resell, rent, lend, sublicense, publish, mirror, redistribute or otherwise supply the software or any part of it to others, with or without payment.
+- Host the software for others or offer its capabilities as a service, shared installation, API, managed product or part of another product.
+- Modify, adapt, translate, rebrand, port, reverse engineer, decompile or disassemble the software, create derivative works, or reuse its code, design assets or documentation in another product.
+- Remove or alter ownership, license or attribution notices, or use the glimpseek name or marks to suggest endorsement.
+
+All rights not expressly granted are reserved. Access to source code or a download does not grant additional rights under this license.
+
+4. Other rights and components
+
+These restrictions apply only to the extent permitted by law. They do not limit rights that applicable law makes non-waivable, or rights expressly granted under separate applicable platform terms. Third-party software, libraries, fonts, model files and photographs remain subject to their own licenses. This agreement does not restrict your rights under those licenses.
+
+5. Your data and responsibilities
+
+You retain your rights in your photos, files and other data. This license grants the Licensor no rights to them. Use the software only with data you are entitled to process. Respect privacy, obtain required permissions for face processing and review any external provider you enable. Search results can be wrong. Check originals before moving files and keep independent backups.
+
+6. Termination
+
+You may end this license by discontinuing use and removing your copies. If you breach these terms, your permission terminates automatically to the extent permitted by law. On termination, stop using the software and remove its copies. Preserve your own files, including originals moved into cases. Ownership, restrictions on unauthorized use and the limitations in section 7 survive termination.
+
+7. Warranty and liability
+
+To the extent permitted by applicable law, the software is supplied as is, without warranties of accuracy, availability, merchantability or fitness for a particular purpose. To that extent the Licensor excludes liability for loss of data or profits and indirect or consequential damages. Nothing here limits mandatory consumer rights or excludes liability that cannot lawfully be excluded.

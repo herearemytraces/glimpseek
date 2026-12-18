@@ -1,0 +1,2 @@
+1e0d64344f3f110e2b4d10875983bc6432c2b28f4ff7578d7c469406d68b4c6d  glimpseek-Setup.exe
+0a1e210c5df39f5d41be7dcc49722e9e0d1fcbd0bc18dcba00480db12d55ea00  glimpseek-Portable-x64.zip

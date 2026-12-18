@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#131416">
+  <title>glimpseek — Find the photos you forgot you had</title>
+  <meta name="description" content="Find photos on your drives by face, scene or a similar photo. Combine a face with a description to narrow your search. Get glimpseek for Windows or Docker.">
+  <link rel="canonical" href="https://glimpseek.com/">
+  <meta property="og:title" content="glimpseek — Find the photos you forgot you had">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://glimpseek.com/">
+  <meta property="og:description" content="Describe what you remember and find the original on your own drives. Search and organize your photo library offline.">
+  <meta property="og:image" content="https://glimpseek.com/images/1470770903676-69b98201ea1c.jpg">
+  <meta property="og:image:alt" content="Rowboats tied to a dock below steep cliffs">
+  <link rel="icon" href="logo.svg">
+  <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="site.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8Z" fill="currentColor"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.5"/></symbol>
+    <symbol id="warning" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3ZM12 9v4m0 4h.01"/></symbol>
+    <symbol id="to-setup" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3c1.2 6.7 2.5 8 9 9-6.5 1-7.8 2.3-9 9-1.2-6.7-2.5-8-9-9 6.5-1 7.8-2.3 9-9Zm9-2v6m-3-3h6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16q-1 0-1-2V5q0-2 2-2h10q1 0 1 1"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></symbol>
+    <symbol id="disk" viewBox="0 0 24 24"><path d="M2 14 5 4h14l3 10"/><rect x="2" y="13" width="20" height="7" rx="2"/><path d="M6 16.5h.2M10 16.5h.2"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20"/></symbol>
+    <symbol id="pictures" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12M7 14l4-4 3 3 2-2 5 5"/><circle cx="16.5" cy="7" r="1"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="M8 6V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1M2 12a34 34 0 0 0 20 0M12 12v3"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="./"><img src="logo.svg" width="36" height="36" alt=""><span>glimp<b>seek</b></span></a>
+    <nav aria-label="Main"><a href="#examples">Examples</a><a href="#features">Features</a><a href="#ai-search">Search</a><a href="#cases">Cases</a><a href="#faq">FAQ</a></nav>
+    <a class="downloadLink" href="#install">Download <svg aria-hidden="true"><use href="#down"/></svg></a>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="headline">
+      <h1 id="headline">Find the photos <br>you forgot you had.</h1>
+      <div class="intro">
+        <p>Describe a scene or <a href="#face-search">use a selfie</a> to find yourself in old photos. Try both to find that day at the beach. glimpseek searches your drives right on your computer.</p>
+        <div class="actions">
+          <a class="primary" href="/downloads/glimpseek-Setup.exe" data-download><svg aria-hidden="true"><use href="#down"/></svg> Download for Windows</a>
+          <a class="guide" href="#install">Setup guide <svg aria-hidden="true"><use href="#to-setup"/></svg></a>
+        </div>
+        <small class="version">Version 0.12.0 · Windows x64 <a href="/downloads/glimpseek-Portable-x64.zip">Portable ZIP</a><a href="#docker">Linux &amp; Docker</a></small>
+        <small class="licenseNote">Free for personal, non-commercial use only. Read the <a href="/license.html">license</a> before installing or using glimpseek.</small>
+      </div>
+    </section>
+    <section class="example" id="examples" aria-label="How glimpseek works">
+      <div class="demoBar wrap" role="group" aria-label="Demo playback">
+        <button id="demoToggle" aria-label="Pause demo" title="Pause demo" aria-controls="results"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+        <button class="chapter" aria-pressed="true" aria-controls="results"><svg aria-hidden="true"><use href="#search"/></svg>Find a photo</button>
+        <button class="chapter" aria-pressed="false" aria-controls="results"><svg aria-hidden="true"><use href="#case"/></svg>Move a folder</button>
+        <span id="demoCaption">Describe what you remember.</span>
+      </div>
+      <div id="results" role="img" aria-label="Demo. Search for a mountain lake, open a photo and choose Show in folders. Drag Lake weekend to the Family trips case. Choose Move photos and metadata to include matching metadata from all subfolders. Tickets.pdf stays in place.">
+        <div class="mosaic" aria-hidden="true">
+        <img src="images/1470770841072-f978cf4d019e.jpg" alt="A wooden boathouse on a quiet lake">
+        <img src="images/1493246507139-91e8fad9978e.jpg" fetchpriority="high" alt="Pink mountain peaks reflected in a lake">
+        <img src="images/1470770903676-69b98201ea1c.jpg" fetchpriority="high" alt="Rowboats tied to a dock below steep cliffs">
+        <img src="images/1501785888041-af3ef285b470.jpg" alt="People rowing across a turquoise lake">
+        </div>
+        <div class="demoScene" aria-hidden="true">
+          <div class="sample demoLayer">
+            <svg><use href="#spark"/></svg><span id="typed">Mountain lake</span>
+            <small>AI search</small><i id="demoSubmit"><svg><use href="#search"/></svg></i>
+          </div>
+          <div class="demoLayer demoPanel demoDetail">
+            <img class="demoShot" src="images/1470770903676-69b98201ea1c.jpg" alt="">
+            <div class="demoInfo">
+              <span>Image details</span>
+              <strong id="demoFile">IMG_3502.jpg</strong>
+              <small>Photos / <span data-album>Lake weekend</span></small>
+              <div id="showFolder"><svg><use href="#folder"/></svg>Show in folders</div>
+            </div>
+          </div>
+          <div class="demoLayer demoPanel demoLibrary">
+            <div class="demoSide">
+              <small>Folders</small>
+              <div id="demoFolder"><svg><use href="#folder"/></svg><span data-album>Lake weekend</span></div>
+              <small>Cases</small>
+              <div id="demoCase"><svg><use href="#case"/></svg>Family trips</div>
+            </div>
+            <div class="demoGrid">
+              <img src="images/1470770903676-69b98201ea1c.jpg" alt="">
+              <img src="images/1501785888041-af3ef285b470.jpg" alt="">
+              <img src="images/1493246507139-91e8fad9978e.jpg" alt="">
+            </div>
+          </div>
+          <div id="demoGhost"><svg><use href="#folder"/></svg><span data-album>Lake weekend</span></div>
+          <div class="demoLayer demoPanel demoConfirm">
+            <strong>Move to Family trips?</strong>
+            <div class="demoWarning"><svg><use href="#warning"/></svg>All subfolders included</div>
+            <div class="demoImages">Move images</div>
+            <div id="demoMove">Move photos and metadata</div>
+            <div class="demoAll">Move folder and subfolders</div>
+          </div>
+          <div class="demoLayer demoPanel demoDone">
+            <svg><use href="#tick"/></svg>
+            <div><strong>Moved to Family trips</strong><small>Tickets.pdf stayed in <span data-album>Lake weekend</span>.</small></div>
+          </div>
+          <div id="demoPointer"><svg viewBox="0 0 32 36"><path d="M3 3 28 20 17 21 11 32Z" fill="#fff" stroke="#18181c" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+      <div class="pages" role="group" aria-label="Choose a search example">
+        <span>Try a search</span>
+        <button aria-pressed="true" aria-controls="results">Mountain lake</button>
+        <button aria-pressed="false" aria-controls="results">Golden hour</button>
+        <button aria-pressed="false" aria-controls="results">Mountain views</button>
+      </div>
+    </section>
+    <section class="features wrap" id="features" aria-label="Features">
+      <article>
+        <svg aria-hidden="true"><use href="#spark"/></svg>
+        <h2>Search by description</h2>
+        <p>Try “a cabin on a lake” in English or Russian, even for photos without tags. <a href="#exclude-terms">Exclude words or phrases</a> to narrow your results.</p>
+      </article>
+      <article>
+        <svg aria-hidden="true"><use href="#pictures"/></svg>
+        <h2>Find a person</h2>
+        <p><a href="#face-search">Pick a face</a> and describe a scene to find that person there. <a href="#search-tab">Open a new tab</a> to explore matches without losing your place.</p>
+      </article>
+      <article>
+        <svg aria-hidden="true"><use href="#folder"/></svg>
+        <h2>Keep your folder structure</h2>
+        <p>Right-click a photo and <a href="#exclude-folder">pick a folder in its path</a> to hide it and all its subfolders from search. Bring them back anytime without rescanning.</p>
+      </article>
+      <article>
+        <svg aria-hidden="true"><use href="#case"/></svg>
+        <h2>Sort photos into cases</h2>
+        <p>Use Ctrl or Shift to select photos and drag them onto a case. From one photo, <a href="#folder-path">choose a parent folder and move everything or just the images</a>.</p>
+      </article>
+      <article>
+        <svg aria-hidden="true"><use href="#disk"/></svg>
+        <h2>Browse without the drive</h2>
+        <p>Search the index and view saved previews with a drive unplugged. Copy a file’s path or reconnect the drive to download the original.</p>
+      </article>
+      <article>
+        <svg aria-hidden="true"><use href="#lock"/></svg>
+        <h2>Search in private</h2>
+        <p>Search works offline. Scans leave originals untouched. You can protect the Windows app with a password.</p>
+      </article>
+    </section>
+    <section id="install">
+      <div class="wrap">
+        <div>
+          <h2>Set up on Windows</h2>
+          <p>Use the installer or run the portable app from a folder. Both work on Windows 10 and 11 (x64) without Docker.</p>
+          <p class="access">Free for personal, non-commercial use only. Read the <a href="/license.html">license</a> before installing or using glimpseek.</p>
+          <div class="actions">
+            <a class="primary" href="/downloads/glimpseek-Setup.exe" data-download><svg aria-hidden="true"><use href="#down"/></svg> Download for Windows</a>
+            <a class="secondary" href="/downloads/glimpseek-Portable-x64.zip"><svg aria-hidden="true"><use href="#down"/></svg> Portable ZIP</a>
+          </div>
+          <p class="access">The Windows app is unsigned, so Windows may show “Unknown publisher.” Compare the SHA-256 hash of your download with <a href="/downloads/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
+          <p class="access">Both editions need .NET Framework 4.8 and Microsoft Edge WebView2. The installer downloads WebView2 if it’s missing. For the portable app, <a href="https://developer.microsoft.com/microsoft-edge/webview2/">get WebView2 from Microsoft</a> if needed.</p>
+          <p><a href="#docker">Docker setup for Linux and Windows</a></p>
+        </div>
+        <ol>
+          <li>
+            <h3>Open glimpseek</h3>
+            <p>Run <code>glimpseek-Setup.exe</code> and follow the installer. For the portable edition, extract the entire ZIP to a folder you can write to, then run <code>glimpseek.exe</code>.</p>
+          </li>
+          <li>
+            <h3>Choose a home for your library</h3>
+            <p>Keep the suggested location or choose an empty folder separate from your photos. Select <strong>Use this folder</strong>. The <code>Data</code> folder holds previews and the search index. <code>Cases</code> holds originals you decide to move.</p>
+            <p>To require a password, set one now or later in <strong>Settings</strong>. Select <strong>Create library</strong>. Follow the tour or choose <strong>Skip tour</strong>. Replay it from <strong>Settings</strong> → <strong>Take a tour</strong>.</p>
+          </li>
+          <li id="scan">
+            <h3>Add your photo folders</h3>
+            <p>In <strong>Sources</strong>, choose the folders or drives where you keep your photos. The first scan checks up to 5,000 files per source by default. Choose <strong>Full scan</strong> to lift that limit.</p>
+            <p>For search by description or similar images, check <strong>Set up AI search with this scan</strong> on Windows. Select <strong>Start scan</strong> and follow progress in <strong>Tasks</strong>.</p>
+          </li>
+          <li>
+            <h3>Try your first search</h3>
+            <p>Leave the box empty to browse all scanned photos. With <a href="#ai-search">AI search</a> set up, press <kbd>/</kbd> and type “boats on a lake.” glimpseek looks for the scene even if the photos have no tags.</p>
+            <p>To <a href="#face-search">find a person</a>, click the camera by the search box or right-click a photo and choose <strong>Find this person</strong>. Face search has its own setup.</p>
+            <p>Filter by date, format, dimensions or orientation. Browse results in the gallery, a grid with file names or a list with paths and sizes. Use the arrow beside <strong>Sort by</strong> to <a href="#sort-photos">reverse the order</a>.</p>
+            <p>Click a photo to select it. Double-click or choose <strong>Open</strong> to view it. Right-click to see the file name, dimensions, size and date. Select <strong>Image details</strong> for more information. Choose <strong>Find similar</strong> to see related photos or <a href="#search-tab"><strong>New tab</strong></a> beside it to keep your current search open.</p>
+          </li>
+        </ol>
+        <details id="docker">
+          <summary>Advanced setup with Docker on Linux or Windows</summary>
+          <div class="dockerGuide">
+            <div>
+              <p>On Linux x64, use Docker Engine with the Compose plugin. On Windows x64, use Docker Desktop with WSL 2 and Linux containers.</p>
+              <p class="access">Free for personal, non-commercial use only. Read the <a href="/license.html">license</a> before installing or using glimpseek.</p>
+              <div class="actions">
+                <a class="secondary" href="compose.linux.yaml" download="compose.yaml"><svg aria-hidden="true"><use href="#down"/></svg> Linux Compose</a>
+                <a class="secondary" href="compose.yaml" download="compose.yaml"><svg aria-hidden="true"><use href="#down"/></svg> Windows Compose</a>
+              </div>
+              <p class="access">The standard files give Docker read and write access to shared Windows drives or to <code>/home</code>, <code>/mnt</code> and <code>/media</code> on Linux, subject to host permissions. This includes files outside the gallery. You choose which folders to scan.</p>
+              <p><a href="#updates">Update an existing installation</a></p>
+            </div>
+            <div>
+              <p>Save the file as <code>compose.yaml</code>. On Linux, create a <code>case</code> folder beside it. Make sure user ID 10001 can write to that folder and the folders you move files from.</p>
+              <p>Open a terminal beside <code>compose.yaml</code> and run this command to download the latest release and start the app.</p>
+              <div class="command"><code>docker compose up -d</code><button data-copy title="Copy command" aria-label="Copy the command to start the app"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+              <p>Run this command to find your setup link. Open the latest link in your browser and keep it private.</p>
+              <div class="command"><code>docker compose logs explorer</code><button data-copy title="Copy command" aria-label="Copy the command to find the setup link"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+              <p>Enter a password of at least 10 characters twice. Select <strong>Create library</strong> and <a href="#scan">add your photo folders</a>. For AI search, install the model in <strong>Settings</strong>. Next time, sign in at <a href="http://127.0.0.1:8710/">127.0.0.1:8710</a>.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="cases" class="wrap" aria-labelledby="cases-heading">
+      <div>
+        <h2 id="cases-heading">Choose what goes into a case</h2>
+        <p>Found one vacation photo? Move all the trip photos into “Family trips” and leave your tickets where you saved them. A case holds originals until you decide where they belong.</p>
+        <figure>
+          <img loading="lazy" src="images/1501785888041-af3ef285b470.jpg" alt="Boats on a turquoise lake">
+          <figcaption>
+            <span><svg aria-hidden="true"><use href="#folder"/></svg>Lake weekend</span>
+            <svg aria-hidden="true"><use href="#right"/></svg>
+            <span><svg aria-hidden="true"><use href="#case"/></svg>Family trips</span>
+          </figcaption>
+        </figure>
+      </div>
+      <ol>
+        <li>
+          <h3>Create a named case</h3>
+          <p>Select the plus beside <strong>Cases</strong> in the sidebar. Enter a name and choose <strong>Create case</strong>. You can rename any case and delete empty cases you created.</p>
+          <p>Moves are available by default for verified sources. Moving a photo removes it from its original folder.</p>
+          <details id="write-access">
+            <summary>Why is a folder still read-only?</summary>
+            <p>Reconnect the drive. Check that the parent folder and the case folder are writable. Windows uses your account’s permissions. Linux uses container user ID 10001.</p>
+            <p>In Docker, the scanner reads <code>/photos</code>. Case operations use writable mounts under <code>/moves</code> and store originals in <code>./case</code>. If you have an older Compose file, <a href="#docker-updates">check the update steps</a>.</p>
+          </details>
+        </li>
+        <li>
+          <h3>Select one photo or a group</h3>
+          <p>Click a photo. Hold <kbd>Ctrl</kbd> and click others to add or remove individual shots. To select a range, click the first photo and <kbd>Shift</kbd>-click the last.</p>
+          <p>Right-click a selected photo and choose <strong>Move to case</strong>. Clicking a case starts the move. If you drag photos onto a case with the left button, check the path and click <strong>Move original</strong> or the button showing the photo count.</p>
+          <p>Drag with the right button for shortcuts. <strong>Move this photo</strong> and <strong>Move selected photos</strong> start immediately. If you stop the transfer, photos already moved stay in the case.</p>
+        </li>
+        <li id="folder-path">
+          <h3>Choose a folder in the path</h3>
+          <p>Drag a folder onto a case, or drag a photo onto it with the <strong>right mouse button</strong> and choose <strong>Move folder files</strong>. In the warning, you can click a parent folder in the path. The destination case stays selected.</p>
+          <p>In <strong>Lake weekend / Day 1</strong>, for example, click <strong>Lake weekend</strong> to select the whole trip.</p>
+          <p>Check the path before choosing an action. Each choice includes all subfolders. Once you click, glimpseek counts the files and moves them without another prompt.</p>
+          <p><strong>Move images</strong> and the <strong>Images in folder and subfolders</strong> shortcut take all images, even those outside your search results. Separate metadata files stay in place.</p>
+          <p><strong>Move photos and metadata</strong> also takes <a href="#metadata-files">matching metadata files</a>. Other files stay in place.</p>
+          <p><strong>Move folder and subfolders</strong> takes everything as one item, including documents, hidden files and empty subfolders. The small red <strong>Move folder to case</strong> option in a photo’s path does the same. If you’ve already selected a case, the move starts immediately.</p>
+        </li>
+        <li>
+          <h3>Restore or export</h3>
+          <p>Choose <strong>Restore</strong> to return files to their original paths alongside anything you left there. A file name conflict stops the restore to prevent overwrites. Cases from earlier versions still restore any subfolders moved at the time.</p>
+          <p>To move one case elsewhere, select <strong>Export all</strong>, choose a writable folder in one of your sources and review the export. Only files in the case move. Rescan the destination to see exported photos.</p>
+          <p>Cases share one library and have no separate encryption. <a href="#backup">Back up your cases</a> along with the library.</p>
+        </li>
+      </ol>
+    </section>
+    <section id="faq" class="wrap">
+      <h2>Common questions</h2>
+      <div>
+        <details id="ai-search">
+          <summary>How do I search by description? Can I use it offline?</summary>
+          <p>You can scan, browse and filter photos offline without installing a model. Leave the search box empty to see all scanned photos.</p>
+          <p>For <strong>AI search</strong> and <strong>Find similar</strong>, open <strong>Settings</strong> → <strong>AI search</strong> → <strong>Install model</strong>. The app downloads SigLIP 2 (about 383 MB) from Hugging Face once and builds the index from saved previews. Search runs offline on your CPU.</p>
+          <p>Press <kbd>/</kbd> and describe what you remember in English or Russian. You can also <a href="#exclude-terms">exclude things you don’t want to see</a>.</p>
+        </details>
+        <details id="face-search">
+          <summary>How do I find photos of myself or someone else?</summary>
+          <p>Click the camera beside the search box and choose <strong>Enable face search</strong>. This optional feature downloads two models (39 MB) and checks saved previews of every included photo. You can search while it works, even with your drives unplugged.</p>
+          <p>Drop a clear portrait on the camera or right-click a photo in the gallery and choose <strong>Find this person</strong>. Pick the face you want and select <strong>Find matches</strong>. If a small face was missed, try <strong>Draw a box</strong> around it and <strong>Check selection</strong>.</p>
+          <p>With <a href="#ai-search">AI search</a> set up, type <code>at the beach</code> to find photos of that person there. They stay selected as you change the description, exclusions, filters or sort order. Click <strong>×</strong> beside the person to clear just the face.</p>
+          <p>Open each result to check the highlighted face. Similar faces can be confused and blurry ones can be missed. In <strong>Filters</strong>, choose <strong>Strict</strong> for closer matches or <strong>Broad</strong> to see more.</p>
+          <p>Your reference stays on the library computer and expires after 30 minutes of inactivity. The catalog never saves the uploaded photo. <a href="#exclude-folder">Exclude folders</a> before setup to skip them. Excluding a folder later hides results but keeps existing face data.</p>
+          <p>Open <strong>Settings</strong> → <strong>Face search</strong> to pause, resume or delete the face index and models. Protect any backups that contain face data. Deleting the index leaves your photos and backups untouched.</p>
+        </details>
+        <details id="search-tab">
+          <summary>How do I explore a photo without losing my place?</summary>
+          <p id="search-window">Right-click a photo in the gallery or viewer. Choose <strong>New tab</strong> beside <strong>Find similar</strong> or <strong>Find this person</strong>. For a face search, pick a face in the new tab and select <strong>Find matches</strong>.</p>
+          <p>The new tab starts on all drives with the default filters. Your original tab keeps its query, filters and scroll position. If the browser blocks a new tab, allow pop-ups for your library address.</p>
+          <p>In the Windows app, tabs open inside the main window. Switch tabs with <kbd>Ctrl+Tab</kbd> or <kbd>Ctrl+Shift+Tab</kbd>. Close an extra tab with <kbd>Ctrl+W</kbd>.</p>
+          <p>Searching in the same tab? Choose <strong>Back</strong> to return to the previous search. You can revisit a face search until the reference expires after 30 minutes of inactivity.</p>
+        </details>
+        <details id="exclude-terms">
+          <summary>How do I search for cars and leave out trucks?</summary>
+          <p>Search for <code>car</code>. Open <strong>Filters</strong> → <strong>Exclude</strong>, type <code>truck, delivery van</code> and select <strong>Apply filters</strong>. Or type <code>car -truck -"delivery van"</code> in the search box.</p>
+          <p>Exclusions check the file name, path, saved description and tags. When you enter a description, <strong>AI search</strong> also hides photos that match an excluded phrase at least as closely as your description. A photo showing both vehicles can still appear.</p>
+          <p>These rules also apply when you select a face. Up to eight exclusions stay active in this tab until you clear them. Click <strong>×</strong> next to a term above the results to remove it. Your library index stays unchanged.</p>
+        </details>
+        <details id="sort-photos">
+          <summary>How do I see the oldest or newest photos first?</summary>
+          <p>Open <strong>Sort by</strong> next to <strong>Filters</strong> and choose <strong>Date taken</strong>. Click the arrow beside the menu to switch between ascending (oldest first) and descending (newest first). Photos without a capture date stay at the end.</p>
+          <p>The arrow also works with <strong>File name</strong>, <strong>Date modified</strong>, <strong>File size</strong> and <strong>Resolution</strong> (total pixels). With <strong>AI search</strong>, <strong>Find similar</strong> or <strong>Find this person</strong>, choose <strong>Relevance</strong> to sort by match strength.</p>
+        </details>
+        <details id="exclude-folder">
+          <summary>How do I hide a folder and all its subfolders from search?</summary>
+          <p>Right-click a photo or a folder and choose <strong>Exclude folder from search</strong>. The window shows the full path. Click any folder name within the scanned source to hide that folder and all its subfolders immediately.</p>
+          <p>For example, if you see a game icon from <strong>Games / Star Harbor / Sprites / Monsters</strong>, click <strong>Star Harbor</strong> to hide all images from that game. The folder turns gray in the catalog. All files stay on disk.</p>
+          <p>In the folder tree, choose <strong>Include in search</strong> on the gray folder to bring the photos back without rescanning. Subfolders you excluded separately stay excluded.</p>
+        </details>
+        <details id="updates">
+          <summary>How do I update glimpseek?</summary>
+          <p><a href="#backup">Back up your library</a> first and wait for any active tasks to finish.</p>
+          <p>The <strong>installed Windows app</strong> checks for a new release at startup. It asks before downloading and running the installer. To check now, right-click the glimpseek icon in the system tray and select <strong>Check for updates</strong>.</p>
+          <p>Update the <strong>portable app</strong> manually. Choose <strong>Exit glimpseek</strong> from the system tray, extract the new <a href="/downloads/glimpseek-Portable-x64.zip">portable ZIP</a> separately and replace only the program files. Keep <code>library.path</code> and the default <code>Library</code> folder beside <code>glimpseek.exe</code>. If you chose a custom library location, leave it in place.</p>
+          <p>For Docker, follow the <a href="#docker-updates">Compose update steps</a>.</p>
+        </details>
+        <details>
+          <summary>What happens when I close the Windows app?</summary>
+          <p>Closing an extra tab leaves your other searches open. Closing the main window hides it in the system tray. Scans keep running. Click the glimpseek icon to reopen the window. To quit, right-click the icon and choose <strong>Exit glimpseek</strong>.</p>
+        </details>
+        <details>
+          <summary>Can I switch from Docker to the Windows app?</summary>
+          <p>The Windows app creates a separate library. It doesn’t automatically import your Docker index, passwords or cases. <a href="#backup">Back up your Docker library</a> and restore or export case items before switching. Then add your photo folders to the Windows app and scan them again.</p>
+        </details>
+        <details id="docker-updates">
+          <summary>How do I update a Docker installation?</summary>
+          <p><a href="#backup">Back up your library and Compose files</a> first. Updating the image keeps your current access limits. If you already have the writable folders you need, keep your configuration.</p>
+          <p>To enable moves by default, merge the <a href="#docker">new Compose file</a> into your existing setup. This can give the container access to more folders. Keep the same project name, library volume, <code>case</code> folder and custom settings. Check any <code>compose.override.yaml</code> for conflicting mounts.</p>
+          <p>On Linux, create <code>./case</code> first and <a href="#write-access">check permissions</a>. Run <code>docker compose config</code> to review the combined settings.</p>
+          <p>Upgrading from 0.3.0? Your existing <strong>Temporary Case</strong> becomes the default case.</p>
+          <p>The new file uses the <code>latest</code> tag. For each update, run these commands in order in the folder with <code>compose.yaml</code>.</p>
+          <div class="command"><code>docker compose pull</code><button data-copy title="Copy command" aria-label="Copy the command to download the update"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+          <div class="command"><code>docker compose up -d</code><button data-copy title="Copy command" aria-label="Copy the command to start the updated app"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+          <p>To stay on version 0.12.0, change <code>:latest</code> to <code>:0.12.0</code> in the <code>image</code> line before running the commands. Restore or export all case items before downgrading. Versions before 0.8.0 ignore folder exclusions. Versions before 0.6.0 can’t restore photos into a folder left in place.</p>
+        </details>
+        <details id="backup">
+          <summary>What should I back up?</summary>
+          <p>Back up originals on your drives separately. Wait for any moves to finish before copying the library.</p>
+          <p>For the <strong>Windows app</strong>, choose <strong>Exit glimpseek</strong> from the system tray and copy the entire library folder, including hidden files, <code>Data</code> and <code>Cases</code>. Cases can contain your only copies of moved files. Keep <code>library.path</code> from <code>%LOCALAPPDATA%\glimpseek</code> or, for the portable app, from beside the executable.</p>
+          <p>For <strong>Docker</strong>, run <code>docker compose stop</code>. Save the Docker volume <code>image-explorer_library</code> with your Compose files. It holds the database, case records, previews, models and search index.</p>
+          <p>If you use cases, copy the <code>case</code> folder beside <code>compose.yaml</code> into the same backup. It may hold your only copies of moved files. Avoid <code>docker compose down -v</code>, which removes the volume. Run <code>docker compose start</code> when the backup is complete.</p>
+          <p>To test a Docker restore, stop the original app. Restore the volume into a new, empty volume for a separate Compose project. Use the same Compose settings and the matching copy of <code>case</code> in a separate folder. Keep the original volume and case files intact.</p>
+        </details>
+        <details>
+          <summary>What can I scan?</summary>
+          <p>JPEG, PNG, GIF, WebP, TIFF, BMP, AVIF and HEIC/HEIF images. The scanner uses the first frame of an animation or a multi-page image. It skips links, archives and files over 64 megapixels or 256 MiB.</p>
+          <p>After changes on disk, open <strong>Sources</strong> and choose <strong>Rescan</strong>. The gallery shows indexed images only. <a href="#folder-path">Folder moves</a> can include images that haven’t been scanned yet.</p>
+        </details>
+        <details id="metadata-files">
+          <summary>Which metadata files move with my photos?</summary>
+          <p><strong>Move photos and metadata</strong> looks in each photo’s folder. For <code>IMG_3502.jpg</code>, it takes both <code>IMG_3502.xmp</code> and <code>IMG_3502.jpg.xmp</code>. The same naming rule applies to AAE, EXIF, IPTC, PP3, DOP, COS and EXV files.</p>
+          <p>JSON files need the full photo name, as in <code>IMG_3502.jpg.json</code> or <code>IMG_3502.jpg.supplemental-metadata.json</code>. A separate <code>IMG_3502.json</code> stays in place. <a href="#folder-path">See all move options</a>.</p>
+        </details>
+        <details>
+          <summary>How do I reconnect a missing drive?</summary>
+          <p>Plug it back in and verify that the same drive and folder are at the original path. If you use Docker and the drive is still missing, run <code>docker compose up -d --force-recreate</code> in the setup folder. Choose <strong>Reconnect</strong> in <strong>Sources</strong>. Resume a paused scan in <strong>Tasks</strong>.</p>
+        </details>
+        <details>
+          <summary>Can I move the Compose file?</summary>
+          <p>Yes. You can run it from any folder on the same Docker installation. If you use cases, stop the app and move <code>compose.yaml</code>, any overrides and the <code>case</code> folder together.</p>
+        </details>
+        <details>
+          <summary>How do I stop and restart the Docker app?</summary>
+          <p>In the folder with your Compose file, run <code>docker compose stop</code>. To start the app again, run <code>docker compose up -d</code> and open <a href="http://127.0.0.1:8710/">127.0.0.1:8710</a>. Keep the Docker volume to preserve your library.</p>
+        </details>
+        <details id="descriptions">
+          <summary>Do I need a subscription or an API key?</summary>
+          <p>No. Local search needs neither. You can optionally ask a separate model to write a photo description. This is off by default.</p>
+          <p>Open <strong>Settings</strong> → <strong>Manage profiles</strong>. Connect Ollama or a compatible provider. For local Ollama on Windows, use <code>http://127.0.0.1:11434</code>. In Docker, check <code>ALLOWED_PROVIDER_URLS</code> in <code>compose.yaml</code>. Save the profile and test it with the sample image.</p>
+          <p>In <strong>Image details</strong>, choose <strong>Describe image</strong>. Review the provider and cost before confirming. The provider receives a smaller copy without the file name or EXIF data and may charge for the test and description.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="./"><img src="logo.svg" width="28" height="28" alt=""><span>glimp<b>seek</b></span></a>
+    <a href="#install">Setup guide</a>
+    <a href="#faq">FAQ</a>
+    <a href="/license.html">License</a>
+  </footer>
+  <div id="notice" role="status"></div>
+</body>
+</html>

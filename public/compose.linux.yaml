@@ -1,0 +1,69 @@
+name: image-explorer
+services:
+  explorer:
+    image: ghcr.io/herearemytraces/wood-light:latest
+    restart: unless-stopped
+    init: true
+    network_mode: bridge
+    ports:
+      - "127.0.0.1:8710:8710"
+    volumes:
+      - type: bind
+        source: /home
+        target: /photos/home
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /media
+        target: /photos/media
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /mnt
+        target: /photos/mnt
+        read_only: true
+        bind:
+          create_host_path: false
+      # Scans use /photos. Confirmed transfers use the matching source in /moves.
+      - type: bind
+        source: /home
+        target: /moves/home
+        read_only: false
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /media
+        target: /moves/media
+        read_only: false
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /mnt
+        target: /moves/mnt
+        read_only: false
+        bind:
+          create_host_path: false
+      - ./case:/case:rw
+      - library:/data
+    environment:
+      IMAGE_LAYOUT: linux
+      RESERVE_MB: "512"
+      CACHE_LIMIT_MB: "0"
+      ALLOWED_PROVIDER_URLS: "http://host.docker.internal:11434,https://api.openai.com/v1"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+volumes:
+  library:

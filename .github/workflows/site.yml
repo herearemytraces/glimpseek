@@ -1,0 +1,69 @@
+name: Publish glimpseek website
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Fetch and verify Windows downloads for this site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION=$(cat VERSION)
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          grep -Fq "Version $VERSION " public/index.html
+          test -z "$(find public -type l -print -quit)"
+          test -z "$(find public -type f ! -name '*.css' ! -name '*.html' ! -name '*.js' ! -name '*.woff2' ! -name '*.txt' ! -name '*.svg' ! -name '*.jpg' ! -name 'compose.yaml' ! -name 'compose.linux.yaml' -print -quit)"
+          mkdir public/downloads
+          cd public/downloads
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" \
+            --pattern glimpseek-Setup.exe --pattern glimpseek-Portable-x64.zip --pattern SHA256SUMS.txt
+          cmp ../../SHA256SUMS.txt SHA256SUMS.txt
+          sha256sum --strict -c SHA256SUMS.txt
+          test -s glimpseek-Setup.exe && test -s glimpseek-Portable-x64.zip
+      - uses: actions/upload-pages-artifact@v3
+        id: upload
+        with:
+          name: ${{ env.PAGES_ARTIFACT }}
+          path: dist/site
+      - name: Wait for this attempt's upload to appear in the artifact list
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          set -euo pipefail
+          for delay in 1 2 3 5 8 13; do
+            sleep "$delay"
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$PAGES_ARTIFACT" \
+                --jq '.artifacts[].id' | grep -Fxq "$ARTIFACT_ID"; then
+              exit 0
+            fi
+          done
+          echo "::error::Could not find the uploaded Pages artifact."
+          exit 1
+      - name: Prevent an old run from replacing the current website
+        run: test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
